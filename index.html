@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareerPath India helps students explore exams, careers, eligibility, and preparation guidance after 12th and graduation.">
+  <title>CareerPath India | Your Career, Your Future</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <a href="#home" class="brand" aria-label="CareerPath India home">
+      <span class="brand-mark" aria-hidden="true">CP</span>
+      <span>
+        <strong>CareerPath <em>India</em></strong>
+        <small>Your Career, Your Future</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#options">Explore Careers</a>
+      <a href="#guidance">Career Guidance</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="btn-icon" id="savedButton" aria-label="View saved exams" title="Saved exams">
+        <span aria-hidden="true">&#9825;</span>
+        <span class="saved-count" id="savedCount">0</span>
+      </button>
+      <button type="button" class="btn-outline" onclick="openAuthModal('login')">Log in</button>
+      <button type="button" class="btn-primary" onclick="openAuthModal('register')">Get Started</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="home">
+      <div class="hero-orb hero-orb-one"></div>
+      <div class="hero-orb hero-orb-two"></div>
+      <div class="hero-content">
+        <span class="hero-badge"><span class="status-dot"></span> Trusted Career Guidance for Students</span>
+        <h1>Plan your career.<br><span>Build your future.</span></h1>
+        <p>Explore competitive exams, understand eligibility, compare career paths, and find the right opportunity after 12th or graduation.</p>
+
+        <div class="search-panel" role="search">
+          <label class="search-field" for="searchInput">
+            <span aria-hidden="true">&#128269;</span>
+            <input type="search" id="searchInput" placeholder="Search exams, careers or courses">
+          </label>
+          <label class="qualification-field" for="qualificationFilter">
+            <select id="qualificationFilter" onchange="filterExams()">
+              <option value="ALL">All qualifications</option>
+              <option value="12TH">After 12th</option>
+              <option value="GRADUATION">After graduation</option>
+            </select>
+          </label>
+          <button type="button" class="search-button" onclick="filterExams()">Search</button>
+        </div>
+
+        <div class="category-pills" aria-label="Quick filters">
+          <button type="button" class="pill-btn active" data-filter="ALL" onclick="setCategory('ALL')">All opportunities</button>
+          <button type="button" class="pill-btn" data-filter="12TH" onclick="setCategory('12TH')">After 12th</button>
+          <button type="button" class="pill-btn" data-filter="GRADUATION" onclick="setCategory('GRADUATION')">After graduation</button>
+          <button type="button" class="pill-btn" data-filter="GOVERNMENT" onclick="setType('GOVERNMENT')">Government jobs</button>
+          <button type="button" class="pill-btn" data-filter="PRIVATE" onclick="setType('PRIVATE')">Entrance exams</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Platform highlights">
+      <div><strong>50+</strong><span>Career paths</span></div>
+      <div><strong>100%</strong><span>Free resources</span></div>
+      <div><strong>12+</strong><span>Top examinations</span></div>
+      <div><strong>Live</strong><span>Official links</span></div>
+    </section>
+
+    <section class="container" id="options">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Discover opportunities</span>
+          <h2>Popular exams and career paths</h2>
+        </div>
+        <p id="resultsSummary">Explore verified opportunities for every stage of your journey.</p>
+      </div>
+      <div class="exams-grid" id="examsGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="guidance-section" id="guidance">
+      <div class="container guidance-layout">
+        <div class="guidance-copy">
+          <span class="eyebrow">Career guidance</span>
+          <h2>Make a confident decision for your future.</h2>
+          <p>Get clarity on qualifications, exam patterns, preparation timelines and realistic career outcomes before you choose a path.</p>
+          <a href="#contact" class="btn-primary">Talk to a counsellor</a>
+        </div>
+        <div class="guidance-cards">
+          <article>
+            <span class="step-number">01</span>
+            <div><h3>Discover</h3><p>Explore careers matched to your education level and interests.</p></div>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <div><h3>Compare</h3><p>Review eligibility, exam stages, salary and official requirements.</p></div>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <div><h3>Prepare</h3><p>Follow a structured plan and keep track of opportunities you shortlist.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container faq-section" id="faq">
+      <div class="section-heading centered">
+        <div>
+          <span class="eyebrow">Frequently asked questions</span>
+          <h2>Questions students ask us</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <article class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Which government exams can I take after 12th?</span><span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Students can explore NDA, SSC CHSL, SSC Stenographer, Indian Railways undergraduate posts, CUET, CLAT and selected banking apprenticeships, subject to the latest notification.</p></div>
+        </article>
+        <article class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>What are the best career options after graduation?</span><span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Popular options include UPSC Civil Services, SSC CGL, banking exams such as SBI PO and IBPS PO, RBI Grade B, GATE for engineering roles and defence entry schemes.</p></div>
+        </article>
+        <article class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>How can I save an exam for later?</span><span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>Use the heart button on any opportunity card. Saved exams remain available in this browser and can be viewed using the heart icon in the navigation bar.</p></div>
+        </article>
+        <article class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Are the salary ranges guaranteed?</span><span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer"><p>No. Figures are indicative and may change with pay commission revisions, allowances and posting location. Always verify the latest details on the official website linked for each exam.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container contact-section" id="contact">
+      <div class="contact-copy">
+        <span class="eyebrow light">Need personal guidance?</span>
+        <h2>Let us help you choose your next step.</h2>
+        <p>Share your goals and one of our career counsellors will help you understand suitable options.</p>
+        <div class="contact-details">
+          <span><b>&#9993;</b> guidance@careerpathindia.in</span>
+          <span><b>&#9742;</b> +91 98765 43210</span>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactName">Full name</label>
+            <input type="text" id="contactName" name="name" required placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email address</label>
+            <input type="email" id="contactEmail" name="email" required placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contactGoal">Your goal</label>
+          <input type="text" id="contactGoal" name="goal" required placeholder="e.g. UPSC, JEE, banking, career after 12th">
+        </div>
+        <button type="submit" class="btn-primary">Send enquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="footer-brand">CareerPath <em>India</em></a>
+        <p>Helping students discover verified government and private career opportunities across India.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="#options" onclick="setCategory('12TH')">After 12th</a>
+        <a href="#options" onclick="setCategory('GRADUATION')">After graduation</a>
+        <a href="#options" onclick="setType('GOVERNMENT')">Government jobs</a>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <a href="#guidance">Career guidance</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact us</a>
+      </div>
+      <div>
+        <h3>Stay updated</h3>
+        <p>Get useful preparation and career updates.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" required aria-label="Email address" placeholder="Email address">
+          <button type="submit" aria-label="Subscribe">&#8594;</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> CareerPath India. All rights reserved.</span>
+      <span>Made for Indian students</span>
+    </div>
+  </footer>
+
+  <div class="modal-overlay hidden" id="examModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="modalLevelBadge"></span>
+          <h2 id="modalTitle"></h2>
+          <p id="modalCategory"></p>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-content">
+        <h3>Overview</h3>
+        <p id="modalIntro"></p>
+        <div class="modal-grid">
+          <div><span>Qualification</span><strong id="modalEdu"></strong></div>
+          <div><span>Age limit</span><strong id="modalAge"></strong></div>
+          <div><span>Salary range</span><strong id="modalSalary" class="salary"></strong></div>
+          <div><span>Conducting body</span><strong id="modalBody"></strong></div>
+        </div>
+        <h3>Selection process</h3>
+        <p id="modalPattern"></p>
+        <h3>Preparation guidance</h3>
+        <p id="modalPrep"></p>
+      </div>
+      <div class="modal-actions">
+        <a id="modalOfficialLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit official website &#8599;</a>
+        <button type="button" class="btn-outline" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-box auth-box">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="authEyebrow">Student account</span>
+          <h2 id="authTitle">Welcome back</h2>
+        </div>
+        <button type="button" class="close-btn" onclick="closeAuthModal()" aria-label="Close">&times;</button>
+      </div>
+      <form id="authForm">
+        <div class="form-group" id="nameFieldContainer" hidden>
+          <label for="authName">Full name</label>
+          <input type="text" id="authName" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email address</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="Minimum 6 characters">
+        </div>
+        <button type="submit" class="btn-primary auth-submit" id="authSubmit">Continue</button>
+      </form>
+      <p class="auth-note">By continuing, you agree to the platform terms and privacy policy.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
